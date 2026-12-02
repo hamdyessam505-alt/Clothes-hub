@@ -36,7 +36,8 @@ window.STORE_DATA={
      "c": "#1d1d1d"
     }
    ],
-   "old": 850
+   "old": 850,
+   "img": "images/p1-mx6r7u5e.webp"
   },
   {
    "id": 2,
