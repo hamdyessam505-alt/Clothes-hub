@@ -217,6 +217,13 @@ select{font-family:inherit;font-size:14px;padding:10px 14px;border-radius:12px;b
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #fffaf0;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .foot{background:#0c231f;color:#cfe0da;text-align:center;padding:26px 16px;font-size:14px;line-height:1.9}
 .foot b{font-family:'Reem Kufi',sans-serif;color:var(--butter);font-size:22px;display:block}
+.card .im{position:relative}
+.card.out .im svg,.card.out .im img{filter:grayscale(1) drop-shadow(6px 10px 8px rgba(60,30,5,.2));opacity:.5}
+.card.out .pr{color:#8b8b80;text-decoration:line-through}
+.so{position:absolute;top:12px;right:12px;background:#1b2b28;color:#f2cd63;padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;z-index:1}
+.ri.out .rf{filter:grayscale(.9) drop-shadow(10px 18px 14px rgba(60,30,5,.38));opacity:.72}
+.rt i.so2{background:#1b2b28;color:#f2cd63}
+.btn.main:disabled{background:#b9ad92;box-shadow:0 5px 0 #968a70;cursor:not-allowed}
 .fly{position:fixed;z-index:95;pointer-events:none;filter:drop-shadow(8px 14px 12px rgba(0,0,0,.4));will-change:transform}
 .fly svg,.fly img{width:100%;height:100%;display:block;overflow:visible}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:96;background:var(--ink);color:var(--butter);padding:12px 22px;border-radius:30px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:toast 2s forwards}
@@ -606,8 +613,8 @@ const items=[];
 let H=400,W=280,SP=200,minOff=0,off=0,vel=0,dragging=false,px=0,focusActive=false,started=false;
 PRODUCTS.forEach(p=>{
   const el=document.createElement('div');
-  el.className='ri'; el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label',p.name);
-  el.innerHTML=`<div class="rs"><div class="rf">${prodSVG(p,0,{})}</div><div class="rt">${disc(p)?`<i>-${pct(p)}%</i>`:''}${p.name}${disc(p)?`<s>${money(p.old)}</s>`:''}<b>${money(p.price)}</b></div></div>`;
+  el.className='ri'+(p.out?' out':''); el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label',p.name);
+  el.innerHTML=`<div class="rs"><div class="rf">${prodSVG(p,0,{})}</div><div class="rt">${p.out?'<i class="so2">خلص</i>':disc(p)?`<i>-${pct(p)}%</i>`:''}${p.name}${disc(p)?`<s>${money(p.old)}</s>`:''}<b>${money(p.price)}</b></div></div>`;
   el.addEventListener('keydown',e=>{if(e.key==='Enter')openProduct(p)});
   track.appendChild(el);
   items.push({p,el,rs:el.querySelector('.rs'),rf:el.querySelector('.rf'),ang:70,sw:0,swv:0});
@@ -693,6 +700,7 @@ function renderProduct(){
   $('#pp').innerHTML=disc(p)?`<s>${money(p.old)}</s>${money(p.price)}<em>-${pct(p)}% عرض</em>`:money(p.price);
   $('#cn').textContent=p.colors[ci].n;
   $('#qv').textContent=q;
+  $('#ok').disabled=!!p.out;$('#ok').textContent=p.out?'خلص حاليًا':'تمام';
   $('#sws').innerHTML=p.colors.map((c,i)=>`<button class="${i===ci?'on':''}" style="background:${c.c}" data-i="${i}" aria-label="${c.n}"></button>`).join('');
   $('#szs').innerHTML=p.sizes.map((s,i)=>`<button class="${i===si?'on':''}" data-i="${i}">${s}</button>`).join('');
 }
@@ -705,6 +713,7 @@ $('#qp').onclick=()=>{if(cur.q<10){cur.q++;renderProduct()}};
 let bag=[];
 function bagCount(){return bag.reduce((a,b)=>a+b.q,0)}
 function addToBag(){
+  if(cur.p.out)return;
   const {p,ci,si,q}=cur;
   const key=p.id+'|'+ci+'|'+si;
   const ex=bag.find(b=>b.key===key);
@@ -712,6 +721,7 @@ function addToBag(){
 }
 /* "تمام": القطعة تطير في الهوا لحد السلة */
 $('#ok').onclick=()=>{
+  if(cur.p.out)return;
   const el=$('#pvg'), r=el.getBoundingClientRect();
   addToBag();
   $('#pm').classList.remove('on');
@@ -804,7 +814,7 @@ function renderShop(){
   if(shopSort==='high')list=list.slice().sort((a,b)=>b.price-a.price);
   $('#grid').innerHTML=list.map(p=>{
     const c=p.colors[0].c;
-    return `<button class="card" data-id="${p.id}"><div class="im" style="--bg1:${tint(c,.86)};--bg2:${tint(c,.62)}">${prodSVG(p,0,{hanger:false})}</div>
+    return `<button class="card${p.out?' out':''}" data-id="${p.id}"><div class="im" style="--bg1:${tint(c,.86)};--bg2:${tint(c,.62)}">${prodSVG(p,0,{hanger:false})}${p.out?'<span class="so">خلص</span>':''}</div>
       <div class="meta"><div class="nm">${p.name}</div><div class="dots">${p.colors.map(k=>`<i style="background:${k.c}"></i>`).join('')}</div><div class="pr">${money(p.price)}</div></div></button>`;
   }).join('');
 }
