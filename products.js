@@ -357,7 +357,7 @@ window.STORE_DATA={
    "id": 101,
    "type": "tee",
    "name": "تيشيرت أساسي",
-   "price": 220,
+   "price": 300,
    "desc": "تيشيرت قطن يومي بقصة عادية، أساس أي لبس.",
    "sizes": [
     "S",
@@ -382,7 +382,8 @@ window.STORE_DATA={
      "n": "كحلي",
      "c": "#1f2f55"
     }
-   ]
+   ],
+   "out": true
   },
   {
    "id": 102,
