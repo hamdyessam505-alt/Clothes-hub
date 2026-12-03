@@ -36,8 +36,7 @@ window.STORE_DATA={
      "c": "#1d1d1d"
     }
    ],
-   "old": 850,
-   "img": "images/p1-mx6rpfke.webp"
+   "old": 850
   },
   {
    "id": 2,
@@ -69,7 +68,8 @@ window.STORE_DATA={
      "c": "#1d1d1d"
     }
    ],
-   "old": 390
+   "old": 390,
+   "img": "images/p2-mx7bs552.webp"
   },
   {
    "id": 3,
