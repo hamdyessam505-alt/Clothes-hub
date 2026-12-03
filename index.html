@@ -547,9 +547,19 @@ function garment(type,col,o={}){
   ${o.hanger===false?'':clips+hook}
   </svg>`;
 }
+/* لو صورة المنتج مش بتتحمّل (مسار غلط أو مسحوبة)، نعرض الرسمة بدل ما القطعة تختفي */
+function imgFail(el){
+  const d=el.dataset;el.onerror=null;
+  const t=document.createElement('div');
+  t.innerHTML=garment(d.t,d.c,{hanger:d.h!=='0',tex:false,pattern:d.p||undefined,stitch:d.s||undefined});
+  el.replaceWith(t.firstElementChild);
+}
 function prodSVG(p,ci,o={}){
   const src=(p.colors[ci]&&p.colors[ci].img)||p.img;
-  if(src)return `<img src="${src}" alt="" draggable="false" decoding="async">`;
+  if(src){
+    const q=v=>String(v==null?'':v).replace(/"/g,'&quot;');
+    return `<img src="${q(src)}" alt="" draggable="false" decoding="async" data-t="${q(p.type)}" data-c="${q(p.colors[ci].c)}" data-h="${o.hanger===false?0:1}" data-p="${q(p.pattern)}" data-s="${q(p.stitch)}" onerror="imgFail(this)">`;
+  }
   return garment(p.type,p.colors[ci].c,Object.assign({pattern:p.pattern,stitch:p.stitch},o));
 }
 
