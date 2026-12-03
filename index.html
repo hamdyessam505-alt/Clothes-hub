@@ -70,6 +70,14 @@ header.solid{background:rgba(16,46,42,.94);backdrop-filter:blur(8px)}
 .it .sw{display:block;width:100%;height:100%;transform-origin:50% 4%;animation:idle 5s ease-in-out var(--d,0s) infinite}
 .it svg{width:100%;height:100%;overflow:visible;display:block}
 .it img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.ph{position:relative;width:100%;height:100%}
+.ph .hgr{position:absolute;left:0;top:0;width:100%;height:36%;display:block}
+.ph .hgr svg{width:100%;height:100%;display:block;overflow:visible}
+.ph img.pimg{position:absolute;left:0;top:20%;width:100%;height:80%;object-fit:contain;object-position:50% 0;transform-origin:50% 0;will-change:transform}
+.it .ph img.pimg,.pv .ph img.pimg{animation:cloth 3.6s ease-in-out var(--d,0s) infinite}
+@keyframes cloth{0%,100%{transform:rotate(.5deg) skewX(-1.4deg)}50%{transform:rotate(-.6deg) skewX(1.6deg) scaleY(1.006)}}
+#flip{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;padding:8px 18px;border-radius:30px;background:rgba(255,248,235,.92);color:#14352f;font:600 14px 'IBM Plex Sans Arabic',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#flip[hidden]{display:none}
 @keyframes idle{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
 
 .door{position:absolute;top:0;width:50%;height:100%;cursor:pointer;
@@ -129,7 +137,7 @@ header.solid{background:rgba(16,46,42,.94);backdrop-filter:blur(8px)}
   display:grid;grid-template-columns:1fr 1.1fr;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s cubic-bezier(.2,1.3,.4,1)}
 @keyframes pop{from{transform:translateY(30px) scale(.94);opacity:0}to{transform:none;opacity:1}}
 .x{position:absolute;top:12px;left:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:22px;line-height:1}
-.pv{background:radial-gradient(circle at 50% 40%,#2c6b60,#14352f);display:grid;place-items:center;padding:26px;min-height:340px;border-radius:22px 0 0 22px}
+.pv{position:relative;background:radial-gradient(circle at 50% 40%,#2c6b60,#14352f);display:grid;place-items:center;padding:26px;min-height:340px;border-radius:22px 0 0 22px}
 .pv .big{width:min(250px,72%);aspect-ratio:100/142;transform-origin:50% 0;animation:idle 4s ease-in-out infinite;filter:drop-shadow(8px 14px 12px rgba(0,0,0,.4))}
 .pi{padding:30px 28px;display:flex;flex-direction:column;gap:10px}
 .pi h2{font-family:'Reem Kufi',sans-serif;font-size:30px;line-height:1.2}
@@ -335,7 +343,7 @@ select{font-family:inherit;font-size:14px;padding:10px 14px;border-radius:12px;b
 <div class="modal" id="pm">
   <div class="sheet">
     <button class="x" data-close aria-label="إغلاق">×</button>
-    <div class="pv"><div class="big" id="pvg"></div></div>
+    <div class="pv"><div class="big" id="pvg"></div><button type="button" id="flip" hidden>شوف الضهر ↻</button></div>
     <div class="pi">
       <h2 id="pn"></h2>
       <p id="pd"></p>
@@ -516,6 +524,13 @@ const SHAPES={
      +`<path d="M43 45 L35 114 M53 45 L50 115 M57 45 L65 114" stroke="rgba(255,255,255,.1)" stroke-width="1.4" fill="none"/>`+T('M20 111 H80',st)}
 };
 
+const HG_DEFS=`<defs><linearGradient id="hw1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6b983"/><stop offset=".45" stop-color="#bb8450"/><stop offset="1" stop-color="#7d4f27"/></linearGradient><linearGradient id="hm1" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6e6e6e"/><stop offset=".45" stop-color="#f4f4f4"/><stop offset="1" stop-color="#7a7a7a"/></linearGradient></defs>`;
+const HG_WOOD=`<path d="M6 44.5Q5 41.5 9 40.5Q32 30 50 21.5Q68 30 91 40.5Q95 41.5 94 44.5Q93 47.6 89 47Q68 40.5 50 33.5Q32 40.5 11 47Q7 47.6 6 44.5Z" fill="url(#hw1)" stroke="#5a3718" stroke-width=".6" stroke-linejoin="round"/><path d="M10.5 41.2Q32 31.4 50 23.2Q68 31.4 89.5 41.2" fill="none" stroke="rgba(255,240,210,.65)" stroke-width=".8" stroke-linecap="round"/><path d="M12 46.2Q32 39 50 32.6Q68 39 88 46.2" fill="none" stroke="rgba(50,25,5,.35)" stroke-width=".9" stroke-linecap="round"/><path d="M20 39.5Q28 35.5 36 31.5M64 31.5Q72 35.5 80 39.5" fill="none" stroke="rgba(90,50,20,.25)" stroke-width=".5"/>`;
+function hgHook(yb){
+  const d=`M50 ${yb+1}V${yb-6}Q50 ${yb-16} 58 ${yb-16}Q66 ${yb-16} 66 ${yb-9}Q66 ${yb-6} 63 ${yb-5}`;
+  return `<rect x="47.4" y="${yb-2.5}" width="5.2" height="5.5" rx="1.3" fill="url(#hm1)" stroke="#4a4a4a" stroke-width=".4"/><path d="${d}" fill="none" stroke="#3f3f3f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="url(#hm1)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width=".6" stroke-linecap="round" transform="translate(-.55 -.35)"/>`;
+}
+function hangerSVG(){return `<svg viewBox="0 0 100 51" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">${HG_DEFS}${HG_WOOD}${hgHook(21)}</svg>`}
 function garment(type,col,o={}){
   const s=SHAPES[type]||SHAPES.tee, id='g'+(++uid);
   const tex=o.tex!==false, st=o.stitch||'rgba(255,255,255,.4)';
@@ -526,10 +541,10 @@ function garment(type,col,o={}){
   let stripes='';
   if(o.pattern==='stripe'){for(let y=18;y<125;y+=9)stripes+=`<rect x="0" y="${y}" width="100" height="3.8" fill="rgba(255,255,255,.88)"/>`}
   const folds=`<path d="M33 38 Q40 72 31 108" stroke="rgba(0,0,0,.18)" stroke-width="4.5"/><path d="M61 30 Q67 70 62 112" stroke="rgba(255,255,255,.16)" stroke-width="6"/><path d="M45 26 Q50 64 45 112" stroke="rgba(0,0,0,.1)" stroke-width="4"/><path d="M70 60 Q74 84 71 108" stroke="rgba(0,0,0,.12)" stroke-width="3"/>`;
-  const wood=`<path d="M50 21 Q32 29 13 41 Q8 44 11 47 Q13 49 17 48 L83 48 Q87 49 89 47 Q92 44 87 41 Q68 29 50 21Z" fill="url(#wood)" stroke="#6a4627" stroke-width=".9"/>`;
+  const wood=HG_WOOD;
   const bar=`<path d="M12 19 H88 Q91 19 91 22 Q91 25 88 25 H12 Q9 25 9 22 Q9 19 12 19Z" fill="url(#wood)" stroke="#6a4627" stroke-width=".9"/>`;
   const hookY=s.h==='bar'?19:21;
-  const hook=`<path d="M50 ${hookY+1} V${hookY-6} Q50 5 58 5 Q66 5 66 12" fill="none" stroke="#6d6d6d" stroke-width="3.4" stroke-linecap="round"/><path d="M50 ${hookY+1} V${hookY-6} Q50 5 58 5 Q66 5 66 12" fill="none" stroke="#dcdcdc" stroke-width="1.8" stroke-linecap="round"/>`;
+  const hook=HG_DEFS+hgHook(hookY);
   const clips=s.h==='bar'?`<path d="M26 20 h5 v14 h-5z M69 20 h5 v14 h-5z" fill="#4a4a4a" stroke="#222" stroke-width=".5"/>`:'';
   return `<svg viewBox="${o.hanger===false?`0 ${s.dy-6} 100 126`:'0 0 100 142'}" xmlns="http://www.w3.org/2000/svg">
   <defs>${clip}</defs>
@@ -552,13 +567,16 @@ function imgFail(el){
   const d=el.dataset;el.onerror=null;
   const t=document.createElement('div');
   t.innerHTML=garment(d.t,d.c,{hanger:d.h!=='0',tex:false,pattern:d.p||undefined,stitch:d.s||undefined});
-  el.replaceWith(t.firstElementChild);
+  (el.closest('.ph')||el).replaceWith(t.firstElementChild);
 }
+function backSrc(p,ci){return (p.colors[ci]&&p.colors[ci].imgBack)||p.imgBack||''}
 function prodSVG(p,ci,o={}){
-  const src=(p.colors[ci]&&p.colors[ci].img)||p.img;
+  let src=(p.colors[ci]&&p.colors[ci].img)||p.img;
+  if(o.back&&backSrc(p,ci))src=backSrc(p,ci);
   if(src){
     const q=v=>String(v==null?'':v).replace(/"/g,'&quot;');
-    return `<img src="${q(src)}" alt="" draggable="false" decoding="async" data-t="${q(p.type)}" data-c="${q(p.colors[ci].c)}" data-h="${o.hanger===false?0:1}" data-p="${q(p.pattern)}" data-s="${q(p.stitch)}" onerror="imgFail(this)">`;
+    const im=`<img class="pimg" src="${q(src)}" alt="" draggable="false" decoding="async" data-t="${q(p.type)}" data-c="${q(p.colors[ci].c)}" data-h="${o.hanger===false?0:1}" data-p="${q(p.pattern)}" data-s="${q(p.stitch)}" onerror="imgFail(this)">`;
+    return o.hanger===false?im:`<div class="ph"><span class="hgr">${hangerSVG()}</span>${im}</div>`;
   }
   return garment(p.type,p.colors[ci].c,Object.assign({pattern:p.pattern,stitch:p.stitch},o));
 }
@@ -629,7 +647,7 @@ PRODUCTS.forEach(p=>{
   el.innerHTML=`<div class="rs"><div class="rf">${prodSVG(p,0,{})}</div><div class="rt">${p.out?'<i class="so2">خلص</i>':disc(p)?`<i>-${pct(p)}%</i>`:''}${p.name}${disc(p)?`<s>${money(p.old)}</s>`:''}<b>${money(p.price)}</b></div></div>`;
   el.addEventListener('keydown',e=>{if(e.key==='Enter')openProduct(p)});
   track.appendChild(el);
-  items.push({p,el,rs:el.querySelector('.rs'),rf:el.querySelector('.rf'),ang:70,sw:0,swv:0});
+  items.push({p,el,rs:el.querySelector('.rs'),rf:el.querySelector('.rf'),ang:70,sw:0,swv:0,cl:0});
 });
 function layout(){
   H=Math.min(innerHeight*.62,innerWidth*1.05,620);
@@ -695,6 +713,13 @@ function tick(now){
       const tg=Math.max(-18,Math.min(18,vel*1.1))+Math.sin(now/900+i)*.7;
       it.swv+=(tg-it.sw)*(.06+(i%3)*.012); it.swv*=.88; it.sw+=it.swv;
       it.rs.style.transform=`rotate(${it.sw.toFixed(2)}deg)`;
+      const im=it.rf.querySelector('img.pimg');
+      if(im){
+        it.cl+=(it.sw-it.cl)*.07;
+        const lag=(it.cl-it.sw)*.9+Math.sin(now/1100+i*1.7)*.8;
+        const sk=-it.swv*1.4+Math.sin(now/760+i)*1.1;
+        im.style.transform=`rotate(${lag.toFixed(2)}deg) skewX(${sk.toFixed(2)}deg) scaleY(${(1+Math.min(.03,Math.abs(it.swv)*.006)).toFixed(4)})`;
+      }
       it.el.style.zIndex=Math.round(100-Math.abs(t)*60);
     });
   }
@@ -706,7 +731,9 @@ requestAnimationFrame(tick);
 let cur=null;
 function renderProduct(){
   const {p,ci,si,q}=cur;
-  $('#pvg').innerHTML=prodSVG(p,ci,{});
+  if(cur.back&&!backSrc(p,ci))cur.back=false;
+  $('#pvg').innerHTML=prodSVG(p,ci,{back:cur.back});
+  const fb=$('#flip');fb.hidden=!backSrc(p,ci);fb.textContent=cur.back?'شوف الوش ↻':'شوف الضهر ↻';
   $('#pn').textContent=p.name;
   $('#pd').textContent=p.desc;
   $('#pp').innerHTML=disc(p)?`<s>${money(p.old)}</s>${money(p.price)}<em>-${pct(p)}% عرض</em>`:money(p.price);
@@ -716,7 +743,12 @@ function renderProduct(){
   $('#sws').innerHTML=p.colors.map((c,i)=>`<button class="${i===ci?'on':''}" style="background:${c.c}" data-i="${i}" aria-label="${c.n}"></button>`).join('');
   $('#szs').innerHTML=p.sizes.map((s,i)=>`<button class="${i===si?'on':''}" data-i="${i}">${s}</button>`).join('');
 }
-function openProduct(p){cur={p,ci:0,si:0,q:1};renderProduct();$('#pm').classList.add('on')}
+function openProduct(p){cur={p,ci:0,si:0,q:1,back:false};renderProduct();$('#pm').classList.add('on')}
+$('#flip').onclick=()=>{
+  const g=$('#pvg'),c=g.firstElementChild;
+  const swap=()=>{cur.back=!cur.back;renderProduct();const n=g.firstElementChild;if(n&&n.animate)n.animate([{transform:'perspective(700px) rotateY(-90deg)'},{transform:'perspective(700px) rotateY(0)'}],{duration:240,easing:'ease-out'})};
+  if(c&&c.animate){const a=c.animate([{transform:'perspective(700px) rotateY(0)'},{transform:'perspective(700px) rotateY(90deg)'}],{duration:200,easing:'ease-in',fill:'forwards'});a.onfinish=swap}else swap();
+};
 $('#sws').onclick=e=>{const b=e.target.closest('button');if(b){cur.ci=+b.dataset.i;renderProduct()}};
 $('#szs').onclick=e=>{const b=e.target.closest('button');if(b){cur.si=+b.dataset.i;renderProduct()}};
 $('#qm').onclick=()=>{if(cur.q>1){cur.q--;renderProduct()}};
