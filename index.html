@@ -549,7 +549,7 @@ function garment(type,col,o={}){
 }
 function prodSVG(p,ci,o={}){
   const src=(p.colors[ci]&&p.colors[ci].img)||p.img;
-  if(src)return `<img src="${src}" alt="" draggable="false">`;
+  if(src)return `<img src="${src}" alt="" draggable="false" decoding="async">`;
   return garment(p.type,p.colors[ci].c,Object.assign({pattern:p.pattern,stitch:p.stitch},o));
 }
 
@@ -654,7 +654,7 @@ addEventListener('pointermove',e=>{
 addEventListener('pointerup',e=>{
   if(!dragging)return;
   dragging=false; rv.classList.remove('drag');
-  if(tap&&!tap.moved&&Date.now()-tap.t<600){
+  if(tap&&!tap.moved){
     const el=document.elementFromPoint(e.clientX,e.clientY);
     const hit=(el&&el.closest&&el.closest('.ri'))||tap.it;
     if(hit){const it=items.find(i=>i.el===hit);if(it)openProduct(it.p)}
